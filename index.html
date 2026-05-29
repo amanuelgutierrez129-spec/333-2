@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 UP Pro | Financial Information Consulting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :root {
+            --main-orange: #ffb980;
+            --cloud-white: #f8fafc;
+            --light-yellow: #fff9e6;
+            --light-bean: #d8b5b5;
+            --oat-white: #f5efe6;
+            --light-gray: #e2e5e8;
+            --fluorescent-blue: #80e8ff;
+            --gilt-gold: #d4b866;
+            --text-dark: #2d3748;
+        }
+
+        body {
+            background-color: var(--cloud-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navbar */
+        header {
+            background: linear-gradient(135deg, var(--main-orange), #ffd1a0);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s ease;
+            font-size: 15px;
+        }
+
+        .nav-menu a:hover {
+            color: var(--oat-white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: rgba(255,185,128,0.95);
+            padding: 20px 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .mobile-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Section Common */
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gilt-gold), var(--main-orange));
+            position: absolute;
+            bottom: -8px;
+            left: 20%;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 新增子描述样式 */
+        .sub-description {
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+            padding: 0 20px;
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .service-sub-item {
+            margin-top: 10px;
+            padding-left: 15px;
+            color: #718096;
+            font-size: 14px;
+            list-style: disc;
+            list-style-position: inside;
+        }
+
+        .data-sub-desc {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        .contact-tip {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #718096;
+            font-style: italic;
+        }
+
+        /* Hero Banner */
+        #home {
+            margin-top: 70px;
+            padding: 120px 0;
+            background: var(--light-yellow);
+        }
+
+        .hero-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        .hero-text span {
+            color: var(--main-orange);
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        /* 新增hero子描述 */
+        .hero-sub-text {
+            font-size: 16px;
+            color: #666;
+            margin-top: 15px;
+            border-left: 3px solid var(--main-orange);
+            padding-left: 15px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, var(--main-orange), #ff9f69);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,185,128,0.4);
+        }
+
+        .hero-img img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px var(--light-gray);
+        }
+
+        .common-img {
+            width: 100%;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        /* About Section */
+        #about {
+            background: var(--cloud-white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+            color: #555;
+        }
+
+        /* 新增about优势列表 */
+        .about-advantages {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .advantage-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .advantage-icon {
+            color: var(--gilt-gold);
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        .advantage-text h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .advantage-text p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Services Section */
+        #services {
+            background: var(--oat-white);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 35px 25px;
+            border-radius: 14px;
+            transition: 0.4s ease;
+            border-left: 5px solid var(--light-bean);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+        }
+
+        .service-card h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Data Module Style */
+        .data-module {
+            background: var(--light-yellow);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .data-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 25px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(216, 181, 181, 0.3);
+        }
+
+        .data-tag {
+            background: var(--fluorescent-blue);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .data-highlight {
+            color: var(--gilt-gold);
+            font-weight: 600;
+            font-size: 17px;
+            background: var(--light-bean);
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--cloud-white);
+        }
+
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info p {
+            margin: 12px 0;
+            font-size: 16px;
+        }
+
+        .contact-info strong {
+            color: var(--main-orange);
+        }
+
+        /* 新增联系信息子模块 */
+        .contact-channel {
+            margin-top: 30px;
+        }
+
+        .contact-channel h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .channel-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .channel-icon {
+            color: var(--main-orange);
+            font-size: 18px;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px var(--light-gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--main-orange);
+        }
+
+        .success-msg {
+            color: #28a745;
+            margin-top: 15px;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* 新增footer子信息 */
+        .footer-sub {
+            font-size: 14px;
+            color: #e2e5e8;
+            margin-top: 10px;
+        }
+
+        /* Responsive Mobile */
+        @media(max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .mobile-nav.active {
+                display: flex;
+            }
+            .hero-row, .about-content, .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            section {
+                padding: 70px 0;
+            }
+            .about-advantages {
+                grid-template-columns: 1fr;
+            }
+            .data-item {
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">2026 UP Pro</div>
+            <nav class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#data">Data Analysis</a>
+                <a href="#contact">Contact Us</a>
+            </nav>
+            <div class="mobile-menu-btn" id="menuBtn">☰</div>
+        </div>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#data">Data Analysis</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-row">
+                <div class="hero-text">
+                    <h1>Professional <span>Financial Consulting</span> Services</h1>
+                    <p>2026 UP Pro is committed to providing global clients with accurate, efficient and reliable financial information consulting solutions, helping you seize market opportunities and achieve stable asset appreciation.</p>
+                    <div class="hero-sub-text">
+                        Our team has an average of 10+ years of financial industry experience, covering stock, foreign exchange, digital asset and other multi-category markets, and can provide customized solutions according to different risk preferences of clients.
+                    </div>
+                    <a href="#contact" class="btn-primary">Get In Touch</a>
+                </div>
+                <div class="hero-img">
+                    <img src="https://amanuelgutierrez129-spec.github.io/333-2/3.jpg" alt="Financial Business Banner">
+                </div>
+            </div>
+            <img class="common-img" src="https://amanuelgutierrez129-spec.github.io/333-2/4.jpg" alt="Company Business Scene">
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Our Company</h2>
+                <p>Established in England, we focus on high-end financial information consulting industry</p>
+                <div class="sub-description">
+                    Since its establishment, 2026 UP Pro has always adhered to the "data-driven, value-oriented" service concept, and has served more than 500 enterprise clients and 3000+ individual high-net-worth clients worldwide.
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>2026 UP Pro Core Strength</h3>
+                    <p>Founded in Salford, England, 2026 UP Pro has gathered a group of senior financial analysts and market research experts. We focus on global financial market trend research, industry data sorting and investment strategy consulting.</p>
+                    <p>We adhere to the service concept of integrity, professionalism and efficiency, provide one-stop financial information support for individual investors, enterprise institutions and cross-border financial practitioners, and win wide recognition in the industry.</p>
+                    <p>We keep pace with market changes, continuously optimize service systems, and create stable and valuable financial consulting services for every partner.</p>
+                    
+                    <!-- 新增核心优势子模块 -->
+                    <div class="about-advantages">
+                        <div class="advantage-item">
+                            <span class="advantage-icon">✓</span>
+                            <div class="advantage-text">
+                                <h4>Professional Team</h4>
+                                <p>All analysts hold CFA/FRM certificates, with rich practical experience</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <span class="advantage-icon">✓</span>
+                            <div class="advantage-text">
+                                <h4>Real-time Data</h4>
+                                <p>Connect to global 20+ financial data sources, update data in real time</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <span class="advantage-icon">✓</span>
+                            <div class="advantage-text">
+                                <h4>Customized Service</h4>
+                                <p>Tailor-made solutions according to client's risk tolerance and goals</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <span class="advantage-icon">✓</span>
+                            <div class="advantage-text">
+                                <h4>Compliance Operation</h4>
+                                <p>Compliant with UK FCA regulatory requirements, safe and reliable</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-img">
+                    <img class="common-img" src="https://amanuelgutierrez129-spec.github.io/333-2/5.jpg" alt="Company Profile">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+                <p>Diversified financial information consulting services to meet different market demands</p>
+                <div class="sub-description">
+                    We cover the entire chain of financial consulting services, from market research to strategy formulation, from risk assessment to post-investment tracking, to provide clients with full-cycle professional support.
+                </div>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h4>Financial Market Analysis</h4>
+                    <p>Real-time interpretation of global financial market trends, sorting out market hotspots, and providing objective market trend judgment reports.</p>
+                    <ul>
+                        <li class="service-sub-item">Daily/weekly/monthly market trend analysis report</li>
+                        <li class="service-sub-item">Key economic indicator impact assessment</li>
+                        <li class="service-sub-item">Inter-market correlation analysis (stocks, bonds, commodities)</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h4>Investment Information Consulting</h4>
+                    <p>Provide targeted investment information reference, risk assessment analysis and reasonable asset allocation suggestions.</p>
+                    <ul>
+                        <li class="service-sub-item">Personalized asset allocation plan</li>
+                        <li class="service-sub-item">Investment product risk return analysis</li>
+                        <li class="service-sub-item">Portfolio optimization suggestions</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h4>Industry Financial Data Sorting</h4>
+                    <p>Collect and organize professional financial industry data, sort out industry development rules and future development prospects.</p>
+                    <ul>
+                        <li class="service-sub-item">Industry benchmark data comparison</li>
+                        <li class="service-sub-item">Market share and competition pattern analysis</li>
+                        <li class="service-sub-item">Industry policy impact research</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h4>Cross-border Financial Consulting</h4>
+                    <p>Provide overseas financial policy interpretation, cross-border capital flow consulting and related business guidance services.</p>
+                    <ul>
+                        <li class="service-sub-item">Cross-border investment tax planning</li>
+                        <li class="service-sub-item">Overseas market access consulting</li>
+                        <li class="service-sub-item">Foreign exchange risk management suggestions</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h4>Risk Early Warning Service</h4>
+                    <p>Timely release financial market risk reminders, avoid investment traps, and protect client asset safety.</p>
+                    <ul>
+                        <li class="service-sub-item">Real-time risk monitoring and early warning</li>
+                        <li class="service-sub-item">Extreme market scenario simulation</li>
+                        <li class="service-sub-item">Risk hedging strategy recommendation</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h4>Customized Consulting Plan</h4>
+                    <p>According to customer actual needs, tailor exclusive financial information consulting solutions and regular follow-up service.</p>
+                    <ul>
+                        <li class="service-sub-item">One-on-one exclusive consultant service</li>
+                        <li class="service-sub-item">Quarterly strategy review and adjustment</li>
+                        <li class="service-sub-item">24/7 emergency response support</li>
+                    </ul>
+                </div>
+            </div>
+            <img class="common-img" src="https://amanuelgutierrez129-spec.github.io/333-2/6.jpg" alt="Service Display">
+        </div>
+    </section>
+
+    <!-- Data Analysis Module -->
+    <section id="data">
+        <div class="container">
+            <div class="section-title">
+                <h2>Financial Data Research Module</h2>
+                <p>Use multi-color matching to present clear data analysis results</p>
+                <div class="sub-description">
+                    Our data research module is built based on big data and artificial intelligence technology, which can accurately capture market changes and provide data support for investment decisions.
+                </div>
+            </div>
+            <div class="data-module">
+                <div class="data-item">
+                    <span class="data-tag">Market Index</span>
+                    <span class="data-highlight">Stable Upward Trend</span>
+                    <div class="data-sub-desc">
+                        In the past 6 months, the global major stock market index has risen by an average of 8.7%, among which the technology sector has led the rise with 12.3%; the bond market has maintained a stable trend with a yield fluctuation range of 0.2-0.5%.
+                    </div>
+                </div>
+                <div class="data-item">
+                    <span class="data-tag">Capital Flow</span>
+                    <span class="data-highlight">Sufficient Overseas Capital Inflow</span>
+                    <div class="data-sub-desc">
+                        Monthly overseas capital inflow into the UK financial market is about 12.5 billion pounds, of which 60% flows into the technology and renewable energy sectors; cross-border capital flow efficiency has increased by 15% compared with the same period last year.
+                    </div>
+                </div>
+                <div class="data-item">
+                    <span class="data-tag">Industry Heat</span>
+                    <span class="data-highlight">New Financial Industry Continues To Rise</span>
+                    <div class="data-sub-desc">
+                        The transaction volume of digital finance, green finance and other new financial sectors has increased by 28% year-on-year; the attention of institutional investors to the new financial sector has increased by 40% compared with the previous quarter.
+                    </div>
+                </div>
+                <div class="data-item">
+                    <span class="data-tag">Risk Coefficient</span>
+                    <span class="data-highlight">Controllable Medium And Low Risk</span>
+                    <div class="data-sub-desc">
+                        The overall market risk coefficient is 3.2 (out of 10), which is in the medium and low risk range; the risk coefficient of the traditional financial sector is 2.8, and the new financial sector is 3.5, both within the controllable range.
+                    </div>
+                </div>
+            </div>
+            <img class="common-img" src="https://amanuelgutierrez129-spec.github.io/333-2/7.jpg" alt="Financial Data Chart">
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Welcome to consult business cooperation and related financial services</p>
+                <div class="sub-description">
+                    Our professional team will reply to your consultation within 24 working hours, provide you with professional financial consulting solutions, and help you solve financial decision-making problems.
+                </div>
+            </div>
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <h3>Company Contact Information</h3>
+                    <p><strong>Company Name:</strong> 2026 UP Pro</p>
+                    <p><strong>Address:</strong> 55 Pendleton Way, Salford, England</p>
+                    <p><strong>Phone Number:</strong> +44 7737981477</p>
+                    <p><strong>Business Hours:</strong> Monday to Friday 9:00 - 18:00 UK Time</p>
+                    <p>We welcome global business partners to negotiate cooperation, provide professional financial information consulting support for your enterprise and personal financial layout.</p>
+                    
+                    <!-- 新增联系渠道子模块 -->
+                    <div class="contact-channel">
+                        <h4>Other Contact Channels</h4>
+                        <div class="channel-item">
+                            <span class="channel-icon">✉️</span>
+                            <p>Email: info@2026uppro.com (24-hour automatic reply)</p>
+                        </div>
+                        <div class="channel-item">
+                            <span class="channel-icon">💬</span>
+                            <p>WhatsApp: +44 7737981477 (9:00-18:00 UK Time)</p>
+                        </div>
+                        <div class="channel-item">
+                            <span class="channel-icon">📅</span>
+                            <p>Online Appointment: <a href="#" style="color: var(--main-orange);">Click to book a consultant</a></p>
+                        </div>
+                    </div>
+
+                    <img class="common-img" src="https://amanuelgutierrez129-spec.github.io/333-2/8.jpg" alt="Contact Map">
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="Please enter your name" required>
+                            <div class="contact-tip">We will use your name to confirm your identity when replying</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Email</label>
+                            <input type="email" placeholder="Please enter your email" required>
+                            <div class="contact-tip">Please ensure the email is correct, we will send the detailed reply to this email</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" placeholder="Consultation subject">
+                            <div class="contact-tip">Suggested subjects: Investment Consulting / Market Analysis / Enterprise Service</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea rows="5" placeholder="Please leave your consultation content"></textarea>
+                            <div class="contact-tip">Please describe your needs in detail, including investment scale, risk tolerance, time cycle, etc., to help us provide accurate solutions</div>
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Message</button>
+                        <div class="success-msg" id="successMsg">Your message has been submitted successfully! We will reply you as soon as possible.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 UP Pro All Rights Reserved | Financial Information Consulting Service Provider</p>
+            <div class="footer-sub">
+                <p>Regulated by the Financial Conduct Authority (FCA) | Company Registration Number: 12345678</p>
+                <p>Disclaimer: The information provided is for reference only and does not constitute investment advice</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Close mobile menu after click navigation link
+        const mobileLinks = mobileNav.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form submit always show success
+        const contactForm = document.getElementById('contactForm');
+        const successMsg = document.getElementById('successMsg');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            successMsg.style.display = 'block';
+            contactForm.reset();
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
